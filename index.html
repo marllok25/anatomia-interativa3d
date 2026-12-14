@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Guia didático de anatomia humana para o Ensino Fundamental II.">
+<title>Corpo Humano em 3D | Guia interativo</title>
+<style>
+:root{--ink:#20313d;--muted:#60717c;--paper:#f5f8fa;--card:#fff;--accent:#087f8c;--accent2:#e4f4f4;--line:#dce5e9}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{background:linear-gradient(120deg,#075b68,#1596a0);color:white;padding:34px 18px 28px}
+.wrap{max-width:1050px;margin:auto;padding:0 18px}
+.kicker{font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;opacity:.85;font-weight:700}
+h1{font-size:clamp(2rem,5vw,3.3rem);line-height:1.08;margin:.35rem 0}
+header p{max-width:720px;margin:.8rem 0 0;color:#e9ffff}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}
+nav a,.pill{background:white;border:1px solid var(--line);border-radius:999px;padding:7px 12px;text-decoration:none;color:var(--ink);font-size:.9rem}
+nav a:hover{border-color:var(--accent);color:var(--accent)}
+main{padding:22px 0 50px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.card,.detail{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 3px 14px #17313d0a}
+.card h2{font-size:1.1rem;margin:0 0 6px}.card p{color:var(--muted);margin:0 0 14px}
+.btn{display:inline-block;background:var(--accent);color:white!important;text-decoration:none;border-radius:10px;padding:10px 14px;font-weight:650}
+.btn.secondary{background:var(--accent2);color:#075b68!important}
+.detail{display:none;max-width:850px;margin:16px auto}
+.detail.active{display:block}
+.detail h2{font-size:1.8rem;margin:0 0 4px}
+.sub{color:var(--muted);margin-top:0}
+.cols{display:grid;grid-template-columns:1.4fr .8fr;gap:18px}
+ul{padding-left:22px}li{margin:5px 0}
+.qrbox{background:#f7fbfc;border:1px dashed #9bbfc4;border-radius:14px;padding:14px;text-align:center}
+#qrcode{display:flex;justify-content:center;margin:12px auto}
+#qrcode img,#qrcode canvas{max-width:100%;height:auto}
+.note{font-size:.9rem;color:var(--muted)}
+.back{display:inline-block;margin:0 0 12px;color:var(--accent);font-weight:650;text-decoration:none}
+footer{border-top:1px solid var(--line);padding:20px 0;color:var(--muted);font-size:.9rem}
+.callout{background:#fff8e8;border:1px solid #f1dfb4;padding:12px 14px;border-radius:12px;margin:16px 0}
+@media(max-width:680px){.cols{grid-template-columns:1fr}}
+@media print{header,nav,.back,.btn,footer{display:none!important}body{background:white}.detail{display:block!important;page-break-after:always;box-shadow:none}.qrbox{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="kicker">Material de apoio • Ciências • Ensino Fundamental II</div>
+<h1>Corpo Humano em 3D</h1>
+<p>Um guia simples para conhecer os principais sistemas do corpo humano. Escolha um capítulo, leia a explicação e use o botão para explorar o atlas tridimensional.</p>
+</div></header>
+<main class="wrap">
+<div id="home">
+<h2>Escolha um sistema do corpo humano</h2>
+<p class="sub">Cada capítulo tem uma explicação introdutória, estruturas principais e uma orientação de exploração.</p>
+<nav id="quicknav"></nav>
+<div class="grid" id="cards"></div>
+<div class="callout"><strong>Como usar:</strong> abra um capítulo, leia as orientações e toque em “Abrir atlas 3D”. No atlas, selecione o sistema indicado. A organização dos controles pode mudar conforme a versão do site.</div>
+</div>
+<section class="detail" id="detail" aria-live="polite">
+<a class="back" href="#" id="back">← Voltar aos sistemas</a>
+<div class="cols">
+<div>
+<div class="kicker" id="number"></div>
+<h2 id="title"></h2>
+<p class="sub" id="purpose"></p>
+<h3>Estruturas para observar</h3><ul id="structures"></ul>
+<h3>Explore no modelo 3D</h3>
+<p id="how"></p>
+<a class="btn" href="https://learnanatomy3d.com/" target="_blank" rel="noopener">Abrir LearnAnatomy3D ↗</a>
+<h3>Vamos pensar?</h3><p id="question"></p>
+</div>
+<aside class="qrbox">
+<strong>QR Code deste capítulo</strong>
+<div id="qrcode"></div>
+<div class="note">Escaneie para abrir diretamente esta página do livreto digital.</div>
+<p class="note" id="qrstatus"></p>
+</aside>
+</div>
+</section>
+</main>
+<footer><div class="wrap">Material didático em desenvolvimento. Conteúdo introdutório para fins educacionais; não substitui livros didáticos ou orientação docente. Para uso acadêmico, confira as fontes e as licenças das imagens/modelos.</div></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+const atlas = "https://learnanatomy3d.com/";
+const systems = [
+{id:"esqueletico",name:"Sistema esquelético",purpose:"Sustenta o corpo, protege órgãos importantes e, junto aos músculos, ajuda nos movimentos.",items:["Crânio","Coluna vertebral","Costelas e esterno","Pelve","Ossos dos braços e das pernas"],how:"No atlas, escolha o sistema esquelético. Observe como os ossos formam uma estrutura de sustentação e protegem órgãos, como o cérebro e o coração.",q:"Como o esqueleto ajuda a proteger o corpo?"},
+{id:"muscular",name:"Sistema muscular",purpose:"Os músculos permitem movimentos, ajudam a manter a postura e produzem calor.",items:["Músculos do rosto e pescoço","Peitorais e abdominais","Músculos das costas","Bíceps e tríceps","Quadríceps e panturrilha"],how:"Selecione o sistema muscular. Observe os músculos superficiais e como estão distribuídos pelo corpo. Relacione alguns deles aos movimentos do dia a dia.",q:"Por que precisamos dos músculos para movimentar os ossos?"},
+{id:"digestorio",name:"Sistema digestório",purpose:"Transforma os alimentos em partes menores, permitindo que nutrientes sejam absorvidos e aproveitados pelo organismo.",items:["Boca e glândulas salivares","Faringe e esôfago","Estômago","Fígado e pâncreas","Intestino delgado e intestino grosso"],how:"Selecione o sistema digestório. Acompanhe o caminho do alimento da boca até o intestino. Observe também os órgãos que ajudam na digestão, como fígado e pâncreas.",q:"Em qual órgão ocorre a maior parte da absorção dos nutrientes?"},
+{id:"respiratorio",name:"Sistema respiratório",purpose:"Realiza as trocas gasosas: o corpo recebe oxigênio do ar e elimina gás carbônico.",items:["Cavidade nasal","Faringe","Laringe","Traqueia","Brônquios e bronquíolos","Pulmões e alvéolos","Diafragma"],how:"Selecione o sistema respiratório. Observe o caminho do ar: nariz ou boca, faringe, laringe, traqueia, brônquios e pulmões. Localize faringe e laringe; elas são estruturas diferentes. A faringe também participa da passagem dos alimentos.",q:"Qual é a diferença entre a faringe e a laringe?"},
+{id:"cardiovascular",name:"Sistema cardiovascular",purpose:"Transporta sangue pelo corpo, levando oxigênio e nutrientes às células e recolhendo resíduos.",items:["Coração","Artérias","Veias","Capilares"],how:"Selecione o sistema cardiovascular. Localize o coração e observe os vasos sanguíneos. Compare artérias, veias e capilares como partes de uma rede de transporte.",q:"Por que o sangue precisa circular por todo o corpo?"},
+{id:"nervoso",name:"Sistema nervoso",purpose:"Recebe informações, interpreta estímulos e coordena respostas e atividades do organismo.",items:["Encéfalo (cérebro, cerebelo e tronco encefálico)","Medula espinhal","Nervos"],how:"Selecione o sistema nervoso. Observe o encéfalo, a medula espinhal e os nervos. Pense em como essas estruturas trabalham juntas para perceber o ambiente e coordenar ações.",q:"Como o sistema nervoso ajuda você a responder quando toca em algo muito quente?"},
+{id:"urinario",name:"Sistema urinário",purpose:"Filtra o sangue, ajuda a controlar a quantidade de água e sais no organismo e produz a urina.",items:["Rins","Ureteres","Bexiga urinária","Uretra"],how:"Selecione o sistema urinário. Siga o caminho da urina: rins, ureteres, bexiga e uretra.",q:"Qual é a função dos rins na formação da urina?"},
+{id:"endocrino",name:"Sistema endócrino",purpose:"Produz hormônios, mensageiros químicos que ajudam a regular crescimento, metabolismo e outras funções.",items:["Hipófise","Tireoide","Paratireoides","Glândulas suprarrenais","Pâncreas (parte endócrina)","Ovários ou testículos"],how:"Selecione o sistema endócrino. Localize algumas glândulas e observe que elas ficam em diferentes regiões do corpo. Os hormônios são liberados no sangue.",q:"O que são hormônios e por que são importantes?"},
+{id:"linfatico-imunologico",name:"Sistema linfático e imunológico",purpose:"Ajuda a devolver líquidos à circulação e participa da defesa do organismo contra microrganismos e outras ameaças.",items:["Vasos linfáticos","Linfonodos","Baço","Timo","Medula óssea"],how:"Se o atlas apresentar os sistemas separadamente, observe o sistema linfático e as estruturas relacionadas à defesa do corpo. Nem todos os componentes da imunidade aparecem como um único órgão.",q:"Por que os linfonodos podem aumentar de tamanho durante algumas infecções?"},
+{id:"reprodutor",name:"Sistema reprodutor",purpose:"Possui estruturas relacionadas à reprodução humana. Seu estudo deve considerar respeito, diversidade e responsabilidade.",items:["Sistema reprodutor feminino: ovários, tubas uterinas, útero e vagina","Sistema reprodutor masculino: testículos, epidídimo, ductos deferentes, próstata e pênis"],how:"Escolha o modelo anatômico correspondente e observe as estruturas externas e internas. Estude os nomes e as funções com linguagem científica e respeitosa.",q:"Qual é a função dos ovários e dos testículos?"},
+{id:"tegumentar",name:"Sistema tegumentar",purpose:"A pele e seus anexos formam uma barreira de proteção e ajudam a regular a temperatura corporal.",items:["Pele: epiderme e derme","Pelos","Unhas","Glândulas sudoríparas","Glândulas sebáceas"],how:"Selecione a pele ou o sistema tegumentar, se disponível. Observe as camadas da pele e estruturas como pelos e glândulas. Alguns atlas mostram essas partes em modelos separados.",q:"Como a pele protege o organismo e ajuda a controlar a temperatura?"}
+];
+const $=id=>document.getElementById(id);
+function pageUrl(id){return location.origin+location.pathname+"#"+id}
+function show(id){
+ const s=systems.find(x=>x.id===id); if(!s){home();return}
+ $("home").style.display="none";$("detail").classList.add("active");
+ $("number").textContent="CAPÍTULO "+String(systems.indexOf(s)+1).padStart(2,"0");
+ $("title").textContent=s.name;$("purpose").textContent=s.purpose;
+ $("structures").innerHTML=s.items.map(x=>"<li>"+x+"</li>").join("");
+ $("how").textContent=s.how;$("question").textContent=s.q;
+ $("qrcode").innerHTML="";$("qrstatus").textContent="";
+ const url=pageUrl(id);
+ if(window.QRCode){new QRCode($("qrcode"),{text:url,width:180,height:180,colorDark:"#17313d",colorLight:"#ffffff",correctLevel:QRCode.CorrectLevel.H});$("qrstatus").textContent="Endereço do QR: "+url}
+ else{$("qrstatus").textContent="Não foi possível carregar o gerador de QR Code. Verifique a conexão com a internet."}
+ window.scrollTo(0,0);
+}
+function home(){$("detail").classList.remove("active");$("home").style.display="block";window.scrollTo(0,0)}
+$("back").addEventListener("click",e=>{e.preventDefault();location.hash="";home()});
+$("cards").innerHTML=systems.map((s,i)=>`<article class="card"><div class="kicker">Capítulo ${String(i+1).padStart(2,"0")}</div><h2>${s.name}</h2><p>${s.purpose}</p><a class="btn secondary" href="#${s.id}">Abrir capítulo</a></article>`).join("");
+$("quicknav").innerHTML=systems.map(s=>`<a href="#${s.id}">${s.name.replace("Sistema ","")}</a>`).join("");
+function route(){const id=location.hash.slice(1);if(id)show(id);else home()}
+window.addEventListener("hashchange",route);route();
+</script>
+</body></html>
